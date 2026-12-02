@@ -1,0 +1,22 @@
+---
+title: "Datos abiertos de Aptología"
+format:
+  html:
+    theme: cosmo
+    toc: false
+---
+
+Datasets abiertos de vivienda en Colombia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), publicados por [Aptología](https://www.aptologia.com). Cada enlace apunta a la **página exacta** del dataset. Metodología: [aptologia.com/datos/metodologia](https://www.aptologia.com/datos/metodologia).
+
+```{python}
+#| echo: false
+import pandas as pd
+from IPython.display import Markdown
+df = pd.read_csv("data/catalogo.csv")
+lines = ["| Dataset | Página exacta | Cobertura | Filas |", "|---|---|---|---:|"]
+for _, r in df.iterrows():
+    lines.append(f"| {r['title_es']} | [{r['url'].replace('https://www.','')}]({r['url']}) | {r['spatial']} | {int(r['nrows'])} |")
+Markdown("\n".join(lines))
+```
+
+Contacto: mauro@aptologia.com · [aptologia.com/datos](https://www.aptologia.com/datos)

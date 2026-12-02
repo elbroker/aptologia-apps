@@ -1,0 +1,9 @@
+project:
+  type: website
+  title: "Datos abiertos de Aptología"
+website:
+  title: "Aptología"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Datasets
